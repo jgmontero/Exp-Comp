@@ -1,0 +1,24 @@
+NxN C++ Program Initialized (Optimized Contiguous Memory).
+500x500 matrix set generation started
+ 500x500 matrix set generation took 0.0143211 seconds.
+Starting random selection and multiplication of 10 runs for 500x500 matrices.
+ 1000x1000 matrix generation started
+Matrix set generation took 0.0523034 seconds.
+Starting random selection and multiplication of 10 runs for 1000x1000 matrices.
+ 2000x2000 matrix generation started
+Matrix set generation took 0.201746 seconds.
+Starting random selection and multiplication of 10 runs for 2000x2000 matrices.
+500x500 multiplication times (10 runs): 
+Time set:
+0.020376 0.020721 0.018422 0.018444 0.019874 0.018460 0.018385 0.017724 0.018085 0.016466 
+
+1000x1000 multiplication times (10 runs): 
+Time set:
+0.135654 0.137315 0.135322 0.134006 0.133402 0.135855 0.135083 0.135188 0.133988 0.134880 
+
+2000x2000 multiplication times (10 runs): 
+Time set:
+1.071278 1.085601 1.352752 1.275195 1.178360 1.066888 1.101720 1.080174 1.096239 1.116066 
+
+Results saved to C++_NxN_Results_Table_Optimized.csv
+NxN C++ Program Finished.

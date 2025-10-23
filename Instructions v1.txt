@@ -1,0 +1,15 @@
+#To run the snake and download the work
+
+docker run --rm \
+    -v "$(pwd)/output":/app/results \
+    exp-comp-docker-app:latest \
+    bash -c " \
+        # 1. GENERATE RAW DATA
+        ./run_all.sh && \
+        
+        # 2. COMBINE DATA (Make sure you revert the chmod line here!)
+        ./Report.sh && \
+        
+        # 3. ANALYZE AND ARCHIVE (Sourcing the script content)
+        source analyze_and_archive.sh
+    "

@@ -1,0 +1,19 @@
+# Snakemake Configuration File (config.yaml)
+
+# --- I/O Paths ---
+# Path to the single input CSV file created by the Report.sh script.
+# The '..' ensures we look in the parent directory from the Snakemakefiles folder.
+combined_csv: "../combined_data_with_sources.csv"
+
+# Path to the Python analysis script (within the Snakemakefiles folder).
+analysis_script: "analysis_script.py"
+
+# CRITICAL FIX: Use the absolute path /app/results, which is the volume mount point.
+# This ensures output files are written directly to the host machine's output folder.
+output_prefix: "/app/results/final_analysis_report"
+
+# --- Analysis Parameters ---
+
+# The 0-based index of the column that contains the execution time data.
+# Expected: 0:Source, 1:Matrix_Size, 2:Execution_Time_ms, 3:Iterations
+time_column_index: 2

@@ -1,0 +1,36 @@
+# Snakemakefiles/Snakefile
+
+# Load configuration values from config.yaml
+configfile: "config.yaml"
+
+# Define the path for the final archive file on the mounted volume
+OUTPUT_PREFIX = config["output_prefix"]
+
+# --- 1. Target Rule ---
+# The 'all' rule now only depends on the core analysis files being created.
+rule all:
+    input:
+        OUTPUT_PREFIX + "_stats_report.txt",
+        OUTPUT_PREFIX + "_tukey_hsd_report.txt",
+        OUTPUT_PREFIX + "_mean_ci_plot.png"
+    run:
+        print("Analysis complete. Report files are ready for archiving and display.")
+
+
+# --- 2. Statistical Analysis Rule ---
+# This rule executes the Python script to perform ANOVA, Tukey, and plotting.
+localrule analyze_data:
+    input:
+        config["combined_csv"],
+        config["analysis_script"]
+    output:
+        report = OUTPUT_PREFIX + "_stats_report.txt",
+        tukey = OUTPUT_PREFIX + "_tukey_hsd_report.txt",
+        plot = OUTPUT_PREFIX + "_mean_ci_plot.png"
+    shell:
+        """
+        python3 {input.analysis_script} \
+            --input {input.combined_csv} \
+            --output-prefix {OUTPUT_PREFIX} \
+            --time-index {config[time_column_index]}
+        """
